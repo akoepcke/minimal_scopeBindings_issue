@@ -3,14 +3,14 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
-use Illuminate\Database\Eloquent\Relations\HasOne;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class Supplier extends Model
 {
      protected $fillable = ['name'];
 
-    public function portfolio(): HasOne
+    public function portfolios(): HasMany
     {
-        return $this->hasOne(Portfolio::class);
+        return $this->hasMany(Portfolio::class);
     }
 }
